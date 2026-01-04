@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const http = require('http');
+const { Server } = require('socket.io');
 require('dotenv').config();
 const connectDB = require('./config/db');
 
@@ -7,7 +9,18 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const screeningRoutes = require('./routes/screeningRoutes');
 
+// Import socket handler
+const initializeSocket = require('./socket/chatHandler');
+
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: {
+    origin: '*',
+    methods: ['GET', 'POST'],
+  },
+});
+
 const PORT = process.env.PORT || 5000;
 
 // Connect to MongoDB
@@ -29,6 +42,10 @@ app.get('/health', (req, res) => {
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/screening', screeningRoutes);
+app.use('/api/chat', require('./routes/chatRoutes'));
+
+// Initialize Socket.io
+initializeSocket(io);
 
 // Error handling
 app.use((err, req, res, next) => {
@@ -36,7 +53,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong!' });
 });
 
-// Start server
-app.listen(PORT, () => {
+// Start server (use server instead of app.listen)
+server.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`🔌 WebSocket ready for connections`);
 });
