@@ -3,6 +3,9 @@ const cors = require('cors');
 require('dotenv').config();
 const connectDB = require('./config/db');
 
+// Import routes
+const authRoutes = require('./routes/authRoutes');
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -21,6 +24,9 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.json({ status: 'Server is running ✅' });
 });
+
+// API Routes
+app.use('/api/auth', authRoutes);
 
 // Error handling
 app.use((err, req, res, next) => {
