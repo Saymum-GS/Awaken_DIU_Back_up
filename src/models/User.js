@@ -32,12 +32,17 @@ const userSchema = new mongoose.Schema(
   { timestamps: true } // Automatically adds createdAt and updatedAt
 );
 
-// Hash password before saving
+// Hash password before saving (async/await style - works in Mongoose 9.x)
 userSchema.pre('save', async function () {
+  // Only hash if password is new or modified
   if (!this.isModified('password')) return;
 
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
+  try {
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
+  } catch (error) {
+    throw error;
+  }
 });
 
 // Method to compare passwords when logging in
