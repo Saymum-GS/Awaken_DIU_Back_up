@@ -1,9 +1,9 @@
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { getUser, isLoggedIn } from './utils/auth';
 
-// Pages (we'll create these next)
-// import LoginPage from './pages/LoginPage';
-// import SignupPage from './pages/SignupPage';
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+
 // import ScreeningPage from './pages/ScreeningPage';
 // import ChatPage from './pages/ChatPage';
 // import BookingPage from './pages/BookingPage';
@@ -36,8 +36,8 @@ export default function App() {
 
         <Routes>
           {/* Public Routes */}
-          <Route path="/login" element={<div className="p-4">Login Page (Coming Soon)</div>} />
-          <Route path="/signup" element={<div className="p-4">Signup Page (Coming Soon)</div>} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
 
           {/* Student Routes */}
           <Route
