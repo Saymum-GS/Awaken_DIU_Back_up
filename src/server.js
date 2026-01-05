@@ -44,7 +44,8 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/screening', screeningRoutes);
 app.use('/api/chat', require('./routes/chatRoutes'));
-app.use('/api/admin', adminRoutes);  // ✅ ADD THIS LINE
+app.use('/api/admin', adminRoutes);
+app.use('/api/booking', require('./routes/bookingRoutes'));
 
 // Initialize Socket.io
 initializeSocket(io);
