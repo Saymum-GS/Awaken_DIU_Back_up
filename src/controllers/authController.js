@@ -1,10 +1,10 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
-// Generate JWT Token
-const generateToken = (userId) => {
+// Generate JWT Token - NOW INCLUDES ROLE
+const generateToken = (userId, role) => {
   return jwt.sign(
-    { id: userId },
+    { id: userId, role }, // ✅ NOW INCLUDES ROLE
     process.env.JWT_SECRET || 'your_secret_key_change_this',
     { expiresIn: '7d' }
   );
@@ -37,8 +37,8 @@ exports.signup = async (req, res) => {
     // Save to database (password gets hashed automatically)
     await user.save();
 
-    // Generate token
-    const token = generateToken(user._id);
+    // Generate token WITH ROLE
+    const token = generateToken(user._id, user.role);
 
     // Return success
     res.status(201).json({
@@ -78,8 +78,8 @@ exports.login = async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    // Generate token
-    const token = generateToken(user._id);
+    // Generate token WITH ROLE
+    const token = generateToken(user._id, user.role);
 
     // Return success
     res.status(200).json({

@@ -8,6 +8,7 @@ const connectDB = require('./config/db');
 // Import routes
 const authRoutes = require('./routes/authRoutes');
 const screeningRoutes = require('./routes/screeningRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 // Import socket handler
 const initializeSocket = require('./socket/chatHandler');
@@ -43,6 +44,7 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/screening', screeningRoutes);
 app.use('/api/chat', require('./routes/chatRoutes'));
+app.use('/api/admin', adminRoutes);  // ✅ ADD THIS LINE
 
 // Initialize Socket.io
 initializeSocket(io);
